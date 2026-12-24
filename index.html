@@ -3,9 +3,9 @@
 <meta name="theme-color" content="#0f1115"><title>IronLog</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
 </head><body>
-<header><h1>Iron<span>Log</span></h1><div id="hdrInfo"></div></header>
+<header><div class="row"><h1>Iron<span>Log</span></h1><button id="who" data-act="profile">Ted ▾</button></div><div id="hdrInfo"></div></header>
 <main id="main"></main>
-<div id="restBar"><div><div class="sm mut">Rest</div><div id="restT">0:00</div></div><div class="row"><button class="btn s" data-act="restAdd">+30s</button><button class="btn s" data-act="restSkip">Skip</button></div></div>
+<div id="restBar"><div><div class="sm mut">Rest</div><div id="restT">0:00</div></div><div class="row"><button class="btn s" data-act="restAdj" data-s="-15">−15s</button><button class="btn s" data-act="restAdj" data-s="15">+15s</button><button class="btn s" id="restStop" data-act="restSkip">Skip</button></div></div>
 <nav><button data-act="nav" data-v="today"><b>🏋️</b>Today</button><button data-act="nav" data-v="history"><b>📅</b>History</button><button data-act="nav" data-v="progress"><b>📈</b>Progress</button><button data-act="nav" data-v="body"><b>⚖️</b>Body</button><button data-act="nav" data-v="more"><b>⚙️</b>More</button></nav>
 <script src="data.js"></script><script src="engine.js"></script><script src="app.js"></script>
 </body></html>

@@ -26,18 +26,22 @@ const EX_RAW = [
 ["Cable Crunch","cb","I","core"],["Machine Crunch","mc","I","core"],["Decline Sit-Up (weighted)","bw","I","core"],["Ab Wheel Rollout","bw","I","core"],["Crunch","bw","I","core"],
 ["Hanging Leg Raise","bw","I","core"],["Hanging Knee Raise","bw","I","core"],["Captain's Chair Leg Raise","bw","I","core"],["Reverse Crunch","bw","I","core"],["Toes-to-Bar","bw","I","core"],
 ["Pallof Press","cb","I","core"],["Cable Woodchopper","cb","I","core"],["Russian Twist (weighted)","pl","I","core"],["Side Plank","bw","I","core"],["Suitcase Carry","db","C","core"],["Landmine Rotation","bb","C","core"],
-["Plank (weighted)","bw","I","core"],["Dead Bug","db","I","core"],["Hollow Body Hold","bw","I","core"],["Body Saw","bw","I","core"]
+["Plank (weighted)","bw","I","core"],["Dead Bug","db","I","core"],["Hollow Body Hold","bw","I","core"],["Body Saw","bw","I","core"],
+// --- v3 additions (glute focus) ids 166+ ---
+["B-Stance Hip Thrust","bb","C","glu"],["Smith Machine Hip Thrust","sm","C","glu"],["Sumo Deadlift","bb","C","hinge"],["Glute-Bias Back Extension","bw","I","glu"],["Cable Hip Abduction","cb","I","glu"],["Sumo Goblet Squat","db","C","sq"],["Curtsy Lunge","db","C","sl"],["Frog Pump","db","I","glu"],["Kas Glute Bridge","bb","C","glu"],["Single-Leg Hip Thrust","bw","C","glu"],
+// --- v4 additions (shoulder care) ids 176+ ---
+["Cable External Rotation","cb","I","cuff"],["Side-Lying DB External Rotation","db","I","cuff"],["Band Pull-Apart","bw","I","cuff"],["Neutral-Grip DB Shoulder Press","db","C","vp"],["Lean-Away Cable Lateral Raise","cb","I","lat"]
 ];
-// L=Love K=Like N=Neutral D=Dislike (order = spreadsheet EX001..EX165)
+// Ted: L=Love K=Like N=Neutral D=Dislike (order = spreadsheet EX001..EX165; additions default N)
 const PREF = "LLNKDKKKKK"+"LNNNKKDDDK"+"LKKNNNNKKL"+"NNKKNLLNKK"+"KNDLNDKKKD"+"NKKKKKNKND"+"KKKKKNNNNN"+"KKNNNNNNNN"+"NKNNNKNKKK"+"LLNNNNKLKD"+"KNNLNKNNNK"+"NNNDNKNNNN"+"DNNNKKNNNN"+"KNNNDKNNNN"+"KNKLNKNKKN"+"NDNNNNNNNN"+"NNLNN";
-// Starting data from Ted's spoken notes: id: [startWeight(kg, per DB for DB; added load for BW), startReps, [lo,hi], note, flags]
+// Ted starting data: id: [startWeight, startReps, [lo,hi], note, flags]
 // flags: x = never programme (no kit / duplicate), w = avoid auto-pick (wrist), n = not done before - eligible as a NEW movement
 const START = {
 1:[85,6,[5,8],""],2:[34,6,[5,8],""],3:[null,null,null,"Set from other press weights / log first session"],4:[null,null,null,"Set from other press weights / log first session"],
 7:[75,5,[3,5],"Top weight ~75 kg, mainly 5 reps"],8:[20,5,[5,8],"+20 kg added load"],9:[60,8,[5,8],""],10:[30,8,[5,8],"28-32 kg per DB"],
 17:[null,null,null,"Doesn't do dips","x"],18:[null,null,null,"","x"],19:[null,null,null,"","x"],
 28:[50,5,[5,8],"3x5. Target 60 kg"],30:[32,5,[5,8],"Per DB"],34:[35,5,[5,8],"Alternating sides"],35:[null,null,null,"Unfamiliar","n"],
-36:[8,12,[12,15],""],41:[12,12,[12,15],"Rope attachment"],44:[6,12,[12,15],"Estimate (~half Y-raise)"],
+36:[8,12,[12,15],"Shoulder care: thumbs neutral/up, ~30deg forward (scapular plane)"],41:[12,12,[12,15],"Rope attachment"],44:[6,12,[12,15],"Estimate (~half Y-raise)"],
 47:[null,null,null,"No machine at gym","x"],48:[5,8,[8,12],""],49:[12,8,[8,12],""],
 53:[0,5,[8,12],"Currently 5-8, target 8-12"],54:[10,3,[3,5],"+10 kg added"],55:[0,5,[8,12],"Weak point: target 8-12"],
 56:[65,8,[8,12],""],57:[50,null,[8,12],"Estimate"],58:[28,8,[8,12],""],59:[null,null,null,"Doesn't do","n"],
@@ -50,5 +54,24 @@ const START = {
 113:[80,5,[5,8],""],116:[200,5,[5,8],""],125:[60,12,[12,15],""],129:[null,null,null,"Duplicate of Romanian Deadlift","x"],131:[55,12,[12,15],""],
 146:[20,12,[8,12],"Starting estimate"],149:[0,8,[8,12],""],163:[20,10,[12,15],""]
 };
-const PATTERN_MUSCLE = {hp:"Chest",ip:"Chest",dp:"Chest",fly:"Chest",vp:"Front delts",lat:"Side delts",fd:"Front delts",rd:"Rear delts",vpl:"Back (lats)",row:"Back (upper)",lati:"Back (lats)",trap:"Traps",hinge:"Hamstrings/Glutes",bi:"Biceps",tri:"Triceps",fore:"Forearms",sq:"Quads",sl:"Quads",qi:"Quads",ham:"Hamstrings/Glutes",hamI:"Hamstrings/Glutes",glu:"Hamstrings/Glutes",calf:"Calves",add:"Adductors",core:"Abs/Core"};
+// Second profile: favourite (L) exercises for a glute-focused hourglass plan; everything else K. Kit exclusions shared (same gym assumed).
+const P2_LOVE = [135,136,139,140,166,167,170,82,121,36,37,56,30];
+const P2_EXCLUDE = [47,66,129];
+const PATTERN_MUSCLE = {hp:"Chest",ip:"Chest",dp:"Chest",fly:"Chest",vp:"Front delts",lat:"Side delts",fd:"Front delts",rd:"Rear delts",vpl:"Back (lats)",row:"Back (upper)",lati:"Back (lats)",trap:"Traps",hinge:"Hamstrings/Glutes",bi:"Biceps",tri:"Triceps",fore:"Forearms",sq:"Quads",sl:"Quads/Glutes",qi:"Quads",ham:"Hamstrings",hamI:"Hamstrings",glu:"Glutes",calf:"Calves",add:"Adductors",core:"Abs/Core",cuff:"Rotator cuff"};
 const EQUIP_NAME = {bb:"Barbell",db:"Dumbbell",mc:"Machine",cb:"Cable",sm:"Smith",pl:"Plate-loaded",bw:"Bodyweight",ez:"EZ bar"};
+// ---- Shoulder care ----
+const CUFF_RISK=[35,41,42,43,46,17];                   // push press, Y-raise, upright row, front raises, dips - deprioritised (not removed)
+const CUFF_FRIENDLY=[3,12,13,14,32,34,37,38,179,180];  // machine / neutral-grip / landmine / low-incline pressing, cable & machine laterals
+// Rotator-cuff load per movement pattern: [L = load on the cuff, S = how much it suffers if the cuff is already tired].
+// Used to order each session so heavy shoulder work is spread out (orderItems in engine.js).
+const SHOULDER_LOAD={hp:[2,0.8],ip:[2.5,1],dp:[2.5,1],vp:[3,1.2],fly:[1.5,0.6],lat:[2,1.5],fd:[2,1.2],rd:[1,0.3],vpl:[1.5,0.5],row:[1,0.3],lati:[1,0.4],
+  trap:[0.8,0.2],tri:[0.4,0.1],bi:[0.3,0.1],cuff:[0.5,0],hinge:[0.4,0],fore:[0.3,0],core:[0.2,0]};
+const OVERHEAD_TRI=[99,100,101,102,103];  // overhead / skull-crusher triceps load the shoulder more than pushdowns
+const SHOULDER_CUES={
+ lat:"Shoulder care: lead with the elbows, thumbs neutral or slightly up (no pinkie-up 'pouring'), raise ~30deg in front of the body (scapular plane), stop around shoulder height, 2-3 s lowering. Stop if it pinches.",
+ vp:"Shoulder care: neutral grip (palms facing) where possible, elbows slightly in front of the bar/DBs, don't grind into pain at the top.",
+ hp:"Shoulder care: elbows ~45deg (not flared), shoulder blades back and down; switch to neutral-grip DBs if it niggles.",
+ ip:"Shoulder care: elbows ~45deg, shoulder blades pinned; neutral-grip DBs if it niggles.",
+ fly:"Shoulder care: soft elbows, don't stretch the arms behind the chest line.",
+ cuff:"Prehab - keep it light. Elbow pinned to your side (towel under it), slow 2-3 s each way, no pain.",
+ tri:"Shoulder care: if overhead extensions irritate, use pushdowns instead."};
