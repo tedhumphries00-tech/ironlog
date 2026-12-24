@@ -54,7 +54,7 @@ const TEMPLATES = {
  // Hourglass / glute-focused 3-day plan: glutes 3x/week (heavy thrust/hinge, unilateral, high-rep abduction),
  // side delts + lats for shoulder-to-waist ratio, anti-rotation/stability core rather than heavy oblique work.
  p2:{
- A:{name:"Glutes & Hamstrings", slots:[
+ A:{name:"Lower Body A", slots:[
   {k:"A1",pats:["glu"],type:"C",eq:["bb","sm","mc"],range:[8,12],sets:3,heavy:true,anchor:true,pri:1,pin:135},
   {k:"A2",pats:["hinge"],type:"C",range:[8,10],sets:3,heavy:true,anchor:true,pri:1,pin:82},
   {k:"A3",pats:["sl"],range:[10,12],sets:3,pri:2,pin:121},
@@ -69,7 +69,7 @@ const TEMPLATES = {
   {k:"B5",pats:["ip","hp"],eq:["db","mc","sm"],range:[8,12],sets:2,pri:4,pin:10},
   {k:"B6",pats:["rd"],range:[12,15],sets:2,pri:4,pin:48},
   {k:"B7",pats:["core"],type:"I",range:[10,15],sets:3,pri:3,pin:156}]},
- C:{name:"Glutes & Quads", slots:[
+ C:{name:"Lower Body B", slots:[
   {k:"C1",pats:["sq"],range:[8,12],sets:3,heavy:true,anchor:true,pri:1,pin:116},
   {k:"C2",pats:["glu"],type:"C",range:[10,15],sets:3,pri:1,pin:137},
   {k:"C3",pats:["sl"],range:[10,12],sets:3,pri:2,pin:124},

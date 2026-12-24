@@ -75,7 +75,7 @@ function modal(html){ const m=document.createElement("div"); m.className="modal"
 function closeModal(){ document.querySelectorAll(".modal").forEach(m=>m.remove()); }
 function profileModal(){
   const m=modal(`<h2>Who's training?</h2>${Object.keys(reg.names).map(p=>`<div class="row" style="margin:8px 0">
-     <button class="btn big ${p===reg.active?"p":""}" style="flex:1" data-sw="${p}">${esc(reg.names[p])} <span class="sm">${p==="ted"?"· 4-day upper focus":"· 3-day glute focus"}</span></button></div>`).join("")}
+     <button class="btn big ${p===reg.active?"p":""}" style="flex:1" data-sw="${p}">${esc(reg.names[p])} <span class="sm">${p==="ted"?"· 4 days a week":"· 3 days a week"}</span></button></div>`).join("")}
      <h3 style="margin-top:14px">Rename</h3>${Object.keys(reg.names).map(p=>`<div class="row" style="margin:6px 0"><input class="field" data-rn="${p}" value="${esc(reg.names[p])}"></div>`).join("")}
      <div class="sm mut">Each person has completely separate workouts, notes, bodyweight, settings and backups.</div>`);
   m.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{ closeModal(); switchProfile(b.dataset.sw); });
@@ -273,7 +273,7 @@ function vMore(){
   const tabs=[["profiles","👤 Profiles"],["program","Program"],["library","Exercises"],["notes","Notes"],["tools","Tools"],["settings","Settings"],["data","Backup"]];
   let h=`<div class="row wrap" style="margin-bottom:10px">${tabs.map(([k,l])=>`<button class="btn s ${sub===k?"p":""}" data-act="sub" data-k="${k}">${l}</button>`).join("")}</div>`;
   if(sub==="profiles"){
-    h+=`<div class="card"><h2>Who's training?</h2>${Object.keys(reg.names).map(p=>`<div class="row" style="margin:8px 0"><button class="btn big ${p===reg.active?"p":""}" data-act="swTo" data-p="${p}">${p===reg.active?"✓ ":""}${esc(reg.names[p])} <span class="sm">${p==="ted"?"· 4-day upper focus":"· 3-day glute focus"}</span></button></div>`).join("")}</div>
+    h+=`<div class="card"><h2>Who's training?</h2>${Object.keys(reg.names).map(p=>`<div class="row" style="margin:8px 0"><button class="btn big ${p===reg.active?"p":""}" data-act="swTo" data-p="${p}">${p===reg.active?"✓ ":""}${esc(reg.names[p])} <span class="sm">${p==="ted"?"· 4 days a week":"· 3 days a week"}</span></button></div>`).join("")}</div>
     <div class="card"><h3>Names</h3>${Object.keys(reg.names).map(p=>`<div class="row" style="margin:6px 0"><input class="field" id="rn_${p}" value="${esc(reg.names[p])}"><button class="btn s p" data-act="rnSave" data-p="${p}">Save</button></div>`).join("")}
     <div class="sm mut">Each person has completely separate workouts, notes, bodyweight, settings and backups.</div></div>`;
   }
