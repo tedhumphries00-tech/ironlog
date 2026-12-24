@@ -1,4 +1,5 @@
 // ===== IronLog UI =====
+const APP_VERSION="v5.1";
 const REG_KEY="ironlog_profiles";
 let reg, st, view="today", sub="program", restT=null, wakeLock=null, histOpen={}, progEx=null, chosenDay=null;
 const $=s=>document.querySelector(s);
@@ -85,7 +86,7 @@ function profileModal(){
 function header(){
   const b=curBlock(st), wk=blockWeek(st);
   $("#who").textContent=reg.names[reg.active]+" ▾";
-  $("#hdrInfo").innerHTML=`Block ${b.n} · Week ${wk}/${st.settings.blockWeeks}${isDeload(st)?" · <b style='color:var(--warn)'>DELOAD</b>":""}<br>${st.sessions.length} sessions logged`;
+  $("#hdrInfo").innerHTML=`<span class="sm">${APP_VERSION}</span> · Block ${b.n} · Week ${wk}/${st.settings.blockWeeks}${isDeload(st)?" · <b style='color:var(--warn)'>DELOAD</b>":""}<br>${st.sessions.length} sessions logged`;
 }
 
 // ---------- TODAY ----------
@@ -269,8 +270,13 @@ function vBody(){
 
 // ---------- MORE ----------
 function vMore(){
-  const tabs=[["program","Program"],["library","Exercises"],["notes","Notes"],["tools","Tools"],["settings","Settings"],["data","Backup"]];
+  const tabs=[["profiles","👤 Profiles"],["program","Program"],["library","Exercises"],["notes","Notes"],["tools","Tools"],["settings","Settings"],["data","Backup"]];
   let h=`<div class="row wrap" style="margin-bottom:10px">${tabs.map(([k,l])=>`<button class="btn s ${sub===k?"p":""}" data-act="sub" data-k="${k}">${l}</button>`).join("")}</div>`;
+  if(sub==="profiles"){
+    h+=`<div class="card"><h2>Who's training?</h2>${Object.keys(reg.names).map(p=>`<div class="row" style="margin:8px 0"><button class="btn big ${p===reg.active?"p":""}" data-act="swTo" data-p="${p}">${p===reg.active?"✓ ":""}${esc(reg.names[p])} <span class="sm">${p==="ted"?"· 4-day upper focus":"· 3-day glute focus"}</span></button></div>`).join("")}</div>
+    <div class="card"><h3>Names</h3>${Object.keys(reg.names).map(p=>`<div class="row" style="margin:6px 0"><input class="field" id="rn_${p}" value="${esc(reg.names[p])}"><button class="btn s p" data-act="rnSave" data-p="${p}">Save</button></div>`).join("")}
+    <div class="sm mut">Each person has completely separate workouts, notes, bodyweight, settings and backups.</div></div>`;
+  }
   if(sub==="program"){ const b=curBlock(st);
     h+=`<div class="card"><h2>Block ${b.n} · Week ${blockWeek(st)} of ${st.settings.blockWeeks}</h2><div class="mut">${perWeek()} sessions a week. The last week of each block is a deload. Exercises rotate to new variations each block; main lifts stay for 2 blocks so you can build on them. Each block also brings in 2-3 movements you haven't done before (never in the heavy main-lift slots). Swaps teach the app what you like. On shoulder-heavy days the exercise order is arranged so heavy shoulder work is spread out.</div>
      <div class="row wrap" style="margin-top:10px"><button class="btn s" data-act="newBlock">Start new block now</button><button class="btn s" data-act="deloadNow">Deload this week</button></div></div>`+
@@ -336,7 +342,9 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]"); if(!b) return; const a=b.dataset.act, d=b.dataset;
   const A=st.active;
   switch(a){
-    case "profile": profileModal(); break;
+    case "profile": view="more"; sub="profiles"; render(); window.scrollTo(0,0); break;
+    case "swTo": switchProfile(d.p); view="more"; sub="profiles"; render(); toast("Now training: "+reg.names[d.p]); break;
+    case "rnSave": { const v=$("#rn_"+d.p).value.trim(); if(v){ reg.names[d.p]=v; saveReg(); header(); render(); toast("Saved"); } break; }
     case "nav": view=d.v; render(); window.scrollTo(0,0); break;
     case "pickDay": chosenDay=d.d; render(); break;
     case "start": startWorkout(d.d); break;
